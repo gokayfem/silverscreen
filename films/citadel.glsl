@@ -26,7 +26,6 @@ vec4 stand(highp sampler2D tex,vec2 coord,float index,float px){
  tree.a=smoothstep(.21,.59,tree.a);
  return tree;
 }
-
 float hashF(vec2 p){
  vec3 a=fract(p.xyx*vec3(.1031,.0973,.1099));
  a+=dot(a,a.yzx+31.19);
@@ -170,7 +169,6 @@ vec2 town(vec3 P){
 float density(vec3 p){
  return .96+billow(p*vec3(2.84,4.,2.84))-.54*p.y;
 }
-
 void mainImage(out vec4 color,in vec2 fragCoord){
  vec2 uv=(fragCoord-.5*iResolution)/iResolution.y;
  float t=iTime;
@@ -198,48 +196,76 @@ void mainImage(out vec4 color,in vec2 fragCoord){
  vec3 c=mix(vec3(.983,.768,.549),vec3(.219,.438,.574),smoothstep(.01,.37,rd.y));
  c+=vec3(.55,.416,.297)*smoothstep(.386,.772,fb(rd.xy*vec2(3.,13.)+vec2(.014*t,1.)));
  c+=glow*vec3(.66,.374,.113);
- float dist=.4,id=0.;
- for(int i=0;i<154;i++){
+ // Bracket the first crossing. A height residual is not a distance on a cliff.
+ float dist=.4,id=0.,lo=dist;
+ for(int i=0;i<280;i++){
   vec3 a=ro+dist*rd;
   if(dist>27.||a.y>9.)break;
   float d=a.y-terrain(a.xz,8);
-  if(d<.0007*dist){id=1.;break;}
-  dist+=max(.00061*dist,.287*d);
+  if(d<=0.){
+   for(int j=0;j<10;j++){
+    float mid=.5*(dist+lo);
+    vec3 h=ro+mid*rd;
+    if(h.y>terrain(h.xz,8))lo=mid;else dist=mid;
+   }
+   id=1.;break;
+  }
+  lo=dist;
+  float nearKeep=1.-smoothstep(2.,3.7,length(a.xz-keep));
+  dist+=max(.00028*dist,d*mix(.164,.077,nearKeep));
  }
+ if(id==0.)dist=28.;
+ // Keep every step inside the current tower cell plus its empty margin.
  float s=(3.-ro.z)/rd.z;
- for(int i=0;i<142;i++){
+ vec2 invRay=1./max(abs(rd.xz),vec2(.000001));
+ for(int i=0;i<260;i++){
   vec3 a=ro+s*rd;
-  if(s>dist||a.z>9.61||a.y>6.95)break;
+  if(s>dist||a.z>9.61||a.y>7.08)break;
   vec2 D=town(a);
-  if(D.x<.00043*s){id=D.y;dist=s;break;}
-  s+=.94*D.x;
+  if(D.x<.000013*s){id=D.y;dist=s;break;}
+  float stride=D.x*.79;
+  if(octagon(a.xz-keep)<1.65){
+   vec2 local=mod(a.xz-keep+.2075,.415)-.2075;
+   vec2 limit=(.214-sign(rd.xz)*local)*invRay;
+   stride=min(stride,min(limit.x,limit.y));
+  }
+  s+=stride;
  }
  if(id>.5){
   vec3 p=ro+dist*rd;
-  vec2 e=vec2(.00064*dist,0.);
+  float pixel=dist/(1.34*iResolution.y);
+  vec2 e=vec2(id==1.?max(.003,pixel*.91):clamp(pixel*.54,.0008,.003),0.);
   vec3 N,albedo;
-  float micro=fb(vec2(57.*p.x+29.*p.z,103.*p.y)+n(p.xz*8.));
+  // Limit surface frequencies to the pixel footprint.
+  vec2 grain=vec2(20.*p.x+13.*p.z,33.*p.y)+n(p.xz*8.);
+  float micro=.5+.68*(n(grain)-.5)+.25*(n(R*grain*2.03)-.5)*(1.-smoothstep(.003,.009,pixel));
   if(id==1.){
    vec2 u=p.xz;
-   N=normalize(vec3(terrain(u-e.xy,11)-terrain(u+e.xy,11),2.*e.x,terrain(u-e.yx,11)-terrain(u+e.yx,11)));
+   N=normalize(vec3(terrain(u-e.xy,8)-terrain(u+e.xy,8),2.*e.x,terrain(u-e.yx,8)-terrain(u+e.yx,8)));
    float lush=smoothstep(.35,.74,N.y+.31*(micro-.5)-max(0.,p.y-4.)*.18);
-   albedo=mix(vec3(.244,.211,.192),vec3(.237,.392,.093),lush)*(.48+micro);
+   albedo=mix(vec3(.202,.196,.194),vec3(.237,.392,.093),lush)*(.64+.68*micro);
   }else{
    N=normalize(vec3(town(p+e.xyy).x-town(p-e.xyy).x,town(p+e.yxy).x-town(p-e.yxy).x,town(p+e.yyx).x-town(p-e.yyx).x)+.000001);
-   albedo=id==5.?vec3(.169,.234,.226):vec3(.68,.586,.461);
+   albedo=id==5.?vec3(.121,.168,.192):vec3(.555,.504,.434);
    float along=dot(p.xz-keep,vec2(.894427,.447214));
-   float face=id==2.?along:(abs(N.z)>.65?p.x:p.z);
+   // Project each facade along its tangent, including diagonal facets.
+   vec2 wall=(id==3.?p.xz-keep:mod(p.xz-keep+.2075,.415)-.2075);
+   float face=abs(wall.x)>abs(wall.y)?wall.y:wall.x;
+   if(min(abs(wall.x),abs(wall.y))>.414214*max(abs(wall.x),abs(wall.y)))
+    face=dot(wall,vec2(.707107,-.707107*sign(wall.x*wall.y)));
    vec2 patina=vec2(.713,-.319)*mod(iSeed,997.);
    float stain=n(vec2((p.x+.671*p.z)*33.,p.y*2.9)+patina);
    if(id==4.){
     vec2 q=mod(p.xz-keep+.2075,.415)-.2075;
-    float w=abs(fract(atan(q.x,q.y)*2.546)-.5);
+    float w=abs(fract(atan(q.x,q.y)*1.27324)-.5);
     float floorY=fract(p.y*8.4);
-    float lancet=max(w+.41*max(floorY-.69,0.)-.157,.32-floorY);
-    float aa=clamp(1.55*e.x/max(.084,length(q)),.036,.159);
+    float lancet=max(w+.41*max(floorY-.69,0.)-.098,.34-floorY);
+    float aa=clamp(1.38*pixel/max(.084,length(q)),.022,.145);
     albedo*=.14+.86*smoothstep(-aa,aa,lancet);
    }
-   vec2 stone=vec2(face*16.,p.y*36.);
+   vec2 stone=vec2(face*23.,p.y*48.);
+   if(id==5.)stone=vec2(face*35.,p.y*65.);
+   if(id==3.)stone=vec2(face*15.,p.y*32.);
    if(id==2.){
     vec2 arch=vec2(mod(along+.44,.88)-.44,p.y-3.4);
     float ring=length(arch)-archRadius(along);
@@ -249,12 +275,14 @@ void mainImage(out vec4 color,in vec2 fragCoord){
      albedo*=vec3(1.32,1.27,1.18);
     }
    }
-   stone.x+=.5*floor(stone.y);
+   stone+=.048*(micro-.5);
+   stone.x+=.5*floor(stone.y)+.23*hashF(vec2(floor(stone.y),7.));
    float block=hashF(floor(stone)+patina);
    vec2 joints=abs(fract(stone)-.5);
-   float seam=smoothstep(.33,.51,max(joints.x,joints.y));
-   float detail=1.-smoothstep(.003,.009,id==2.?e.x*.6:e.x);
-   albedo*=.65+.67*micro+detail*((id==2.?.41:.24)*(block-.5)-.26*seam);
+   float mortar=clamp(pixel*18.,.028,.22);
+   float seam=smoothstep(.453-mortar,.453+mortar,max(joints.x,joints.y));
+   float detail=1.-smoothstep(.003,.012,pixel);
+   albedo*=.65+.67*micro+detail*( .32*(block-.5)-.21*seam);
    albedo*=mix(vec3(.58,.65,.61),vec3(1.12),smoothstep(.08,.81,stain));
    if(id==5.)albedo*=mix(vec3(.59,.63,.74),vec3(.97,1.25,1.19),stain);
    if(id==3.){
@@ -266,34 +294,20 @@ void mainImage(out vec4 color,in vec2 fragCoord){
    }
   }
   if(revised()){
- vec3 m=weatherRock(N,p,id==1.?1.36:2.82,e.x,id==1.?.78:.28);
+ vec3 m=weatherRock(N,p,id==1.?1.36:1.64,pixel,id==1.?.36:.14);
  albedo*=max(.37,1.01+(id==1.?1.21:.49)*(m.r-.49)-m.g*(id==1.?.84:.31));
  }
-if(revised()&&id==1.&&p.y<5.1&&dist<16.){
- for(int j=0;j<7;j++){
-  float plane=(floor(p.z/.064)-float(j))*.064;
-  float depth=(plane-ro.z)/rd.z;
-  vec3 at=ro+rd*depth;
-  vec2 key=vec2(floor(at.x/.055),round(plane/.064));
-  float seed=siteHash(key);
-  float cx=(key.x+.37+.26*seed)*.055;
-  vec2 root=vec2(cx,plane);
-  if(length(root-keep)<1.24||seed<.13)continue;
-  float foot=terrain(root,8);
-  float size=(.061+.14*siteHash(key+19.))*(1.-smoothstep(4.2,5.1,foot));
-  if(size<.027)continue;
-  float y=(at.y-foot)/size+.076;
-  vec4 pine=stand(evergreen,vec2(.5+(at.x-cx)/(.39*size),y),floor(8.*seed),depth/(iResolution.y*size));
-  albedo=mix(albedo,vec3(.042,.103,.071)+pine.rgb*vec3(.68,.75,.56),pine.a);
-  N=normalize(mix(N,vec3(-.35,.72,-.42),pine.a*.75));
- }
-}
-
-float l=.012,shadow=1.,occ=0.;
-  vec3 origin=p+N*(.003+.48*e.x);
+  // Moss follows ledges in world space, without view-facing foliage on walls.
+  if(id==1.){
+   float pocket=n(p.xz*7.4+p.y*2.3);
+   float moss=smoothstep(.21,.67,N.y+.44*(pocket-.5));
+   albedo=mix(albedo,vec3(.095,.142,.057)*(.67+micro),.7*moss);
+  }
+  float l=.012,shadow=1.,occ=0.;
+  vec3 origin=p+N*(id==1.?.009:.0026);
   for(int j=0;j<25;j++){
    vec3 b=origin+sun*l;
-   float d=(b.y-terrain(b.xz,6))*.44;
+   float d=(b.y-terrain(b.xz,8))*.44;
    shadow=min(shadow,smoothstep(-.035,.041,(d+.007)/l));
    if(b.z<9.6 && b.z>3.){
     float wall=town(b).x;
@@ -308,13 +322,13 @@ float l=.012,shadow=1.,occ=0.;
   float reflected=(.55-.42*N.y)*(.4+.6*smoothstep(1.7,3.8,p.y));
   vec3 ambient=(vec3(.239,.345,.485)*sky+vec3(.175,.106,.062)*reflected)*(1.-.59*sat(occ));
   if(id>1.)ambient+=vec3(.101,.113,.129)*(.71-.29*N.z)*(1.-.42*sat(occ));
-  float direct=max(0.,dot(N,sun))*shadow*(1.-.61*smoothstep(7.,23.,filmTime-p.x));
+  float direct=max(0.,dot(N,sun))*shadow*(1.-.26*smoothstep(7.,23.,filmTime-p.x));
   c=albedo*(ambient+vec3(1.92,1.198,.592)*direct);
   if(id==3.){
    float slot=abs(fract(atan(p.x-keep.x,p.z-keep.y)*7.63)-.5);
    float row=floor(p.y*5.39);
-   float ignite=12.5+1.55*(row/5.39-3.9)+1.9*(p.x-1.)+2.*n(floor(p.xz*3.)+row);
-   c+=vec3(2.4,.83,.132)*(1.-smoothstep(.09,.2,slot))*smoothstep(.46,.63,fract(p.y*5.39))*smoothstep(ignite,ignite+.62,filmTime);
+   float ignite=13.2+1.6*hashF(vec2(row,floor(atan(p.x-keep.x,p.z-keep.y)*7.63)));
+   c+=vec3(.67,.327,.098)*(1.-smoothstep(.056,.127,slot))*smoothstep(.46,.63,fract(p.y*5.39))*smoothstep(ignite,ignite+.62,filmTime);
   }
   if(id==5.)c+=vec3(.58,.374,.164)*direct*pow(max(0.,dot(N,normalize(sun-rd))),14.);
   float fog=1.-exp(-.026*dist*exp(-.435*(p.y-3.))-.176*max(0.,dist-9.));
@@ -341,14 +355,13 @@ float l=.012,shadow=1.,occ=0.;
   c=mix(c,foggy,pine.a);
  }
 }
-
 if(rd.y<-.045){
   float s=(ro.y-3.4)/-rd.y;
   for(int k=0;k<57;k++){
-   float r=min(dist,(ro.y-2.)/-rd.y)-(float(k)+hashF(fragCoord))*.082;
+   float r=min(dist,(ro.y-2.)/-rd.y)-(float(k)+0.5)*.082;
    if(r<s)break;
    vec3 p=ro+r*rd;
-   vec3 parcel=p-vec3(.029*t,0.,0.);
+   vec3 parcel=p-vec3(.008*t,0.,0.);
    float d=density(parcel);
    if(d>0.){
     float light=sat(.39+2.28*(d-density(parcel+.25*sun))-.69*d);
