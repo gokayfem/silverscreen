@@ -2,9 +2,9 @@
 
 [Watch the films](https://gokayfem.github.io/silverscreen/) · [Open the launch](https://gokayfem.github.io/silverscreen/#plume) · [Ride the night train](https://gokayfem.github.io/silverscreen/#viaduct)
 
-![Where the River Turns](assets/cover.jpg)
+![The Last Orbit](assets/cover.jpg)
 
-Fifty 30-second films made with WebGL 2 and Three.js. Each film has four camera shots and its own generative stereo score. The opening film follows a small boat between limestone towers at sunrise.
+Fifty 30-second films made with WebGL 2 and Three.js. Each film has four camera shots and its own generative stereo score. The opening film follows an orbital station into sunrise.
 
 Choose a film in the index, then click the picture or press Space. Sound starts on a user gesture. Move the pointer to reveal the controls. On mobile, swipe to change films and tap to reveal the controls. Rotate to landscape for the full composition.
 

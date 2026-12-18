@@ -10,7 +10,7 @@ const message = document.querySelector('output'),
   seek = $('seek'),
   poster = $('poster')
 const program =
-  'karst nightfall switchback plume orbit viaduct squall ash rift granite bamboo eclipse tidal yard ice aurora terracotta crossing kilns dawn mangrove relay delta armada observatory saltern ember falls array towers boneyard citadel grove paddy tide caldera'.split(
+  'array towers citadel tide caldera ocean breach basilica karst nightfall switchback plume orbit viaduct squall ash rift granite bamboo eclipse tidal yard ice aurora terracotta crossing kilns dawn mangrove relay delta armada observatory saltern ember falls boneyard grove paddy'.split(
     ' ',
   )
 const order = [
