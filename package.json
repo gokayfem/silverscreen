@@ -1,0 +1,16 @@
+{
+  "name": "silverscreen",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js",
+    "dev": "npm run build && python -m http.server 8097 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@fontsource/instrument-serif": "5.2.8"
+  }
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "frost",
+    "title": "The Last Summit",
+    "water": false,
+    "series": "Vesper"
+  },
+  {
+    "id": "grove",
+    "title": "Evergreen",
+    "water": false,
+    "series": "Vesper"
+  },
+  {
+    "id": "ember",
+    "title": "Sea of Ochre",
+    "water": false,
+    "series": "Vesper"
+  },
+  {
+    "id": "tide",
+    "title": "The Drowned Nave",
+    "water": true,
+    "series": "Vesper"
+  },
+  {
+    "id": "relay",
+    "title": "Midnight Relay",
+    "water": false,
+    "series": "Vesper"
+  },
+  {
+    "id": "dawn",
+    "title": "First Ascent",
+    "water": false,
+    "series": "Meridian"
+  },
+  {
+    "id": "falls",
+    "title": "The Hanging Rivers",
+    "water": false,
+    "series": "Meridian"
+  },
+  {
+    "id": "ice",
+    "title": "Beneath the Glacier",
+    "water": true,
+    "series": "Meridian"
+  },
+  {
+    "id": "aurora",
+    "title": "Nightfall Sound",
+    "water": true,
+    "series": "Meridian"
+  },
+  {
+    "id": "array",
+    "title": "The Last Orbit",
+    "water": false,
+    "series": "Meridian"
+  },
+  {
+    "id": "citadel",
+    "title": "The High Kingdom",
+    "water": false,
+    "series": "Crown"
+  },
+  {
+    "id": "caldera",
+    "title": "The Mountain Wakes",
+    "water": false,
+    "series": "Crown"
+  },
+  {
+    "id": "armada",
+    "title": "Exodus",
+    "water": false,
+    "series": "Crown"
+  },
+  {
+    "id": "ocean",
+    "title": "A Sea of Stars",
+    "water": true,
+    "series": "Crown"
+  },
+  {
+    "id": "drydock",
+    "title": "The Stranded Fleet",
+    "water": false,
+    "series": "Undertow"
+  },
+  {
+    "id": "subsidence",
+    "title": "Subsidence",
+    "water": true,
+    "series": "Undertow"
+  },
+  {
+    "id": "inversion",
+    "title": "The Downline",
+    "water": false,
+    "series": "Undertow"
+  },
+  {
+    "id": "furnace",
+    "title": "The Furnace",
+    "water": false,
+    "series": "Undertow"
+  },
+  {
+    "id": "breach",
+    "title": "Gate Zero",
+    "water": true,
+    "series": "Undertow"
+  },
+  {
+    "id": "saltern",
+    "title": "Brine Terraces",
+    "water": true,
+    "series": "Earthworks"
+  },
+  {
+    "id": "quarry",
+    "title": "The White Cut",
+    "water": false,
+    "series": "Earthworks"
+  },
+  {
+    "id": "viaduct",
+    "title": "The Night Mail",
+    "water": false,
+    "series": "Earthworks"
+  },
+  {
+    "id": "kilns",
+    "title": "Kilns of the Red Valley",
+    "water": false,
+    "series": "Earthworks"
+  },
+  {
+    "id": "polder",
+    "title": "The Long Wind",
+    "water": true,
+    "series": "Earthworks"
+  },
+  {
+    "id": "cenote",
+    "title": "The Root Vault",
+    "water": true,
+    "series": "Water"
+  },
+  {
+    "id": "tidal",
+    "title": "Ebb at Kuro Point",
+    "water": true,
+    "series": "Water"
+  },
+  {
+    "id": "mangrove",
+    "title": "Blackwater",
+    "water": true,
+    "series": "Water"
+  },
+  {
+    "id": "fjordport",
+    "title": "Polar Service",
+    "water": true,
+    "series": "Water"
+  },
+  {
+    "id": "paddy",
+    "title": "Cloud Ladder",
+    "water": true,
+    "series": "Water"
+  },
+  {
+    "id": "observatory",
+    "title": "Last Light Observatory",
+    "water": false,
+    "series": "Frontiers"
+  },
+  {
+    "id": "towers",
+    "title": "The Storm Line",
+    "water": false,
+    "series": "Frontiers"
+  },
+  {
+    "id": "boneyard",
+    "title": "The Last Airfield",
+    "water": false,
+    "series": "Frontiers"
+  },
+  {
+    "id": "eclipse",
+    "title": "Umbra Plain",
+    "water": false,
+    "series": "Frontiers"
+  },
+  {
+    "id": "harvest",
+    "title": "Above the Inversion",
+    "water": false,
+    "series": "Frontiers"
+  },
+  {
+    "id": "bamboo",
+    "title": "Rain at the Pass",
+    "water": false,
+    "series": "Sanctuaries"
+  },
+  {
+    "id": "terracotta",
+    "title": "Towers of Clay",
+    "water": false,
+    "series": "Sanctuaries"
+  },
+  {
+    "id": "basilica",
+    "title": "The Archive of Dust",
+    "water": false,
+    "series": "Sanctuaries"
+  },
+  {
+    "id": "tundra",
+    "title": "The Autumn Crossing",
+    "water": true,
+    "series": "Sanctuaries"
+  },
+  {
+    "id": "ash",
+    "title": "The Returning Forest",
+    "water": false,
+    "series": "Sanctuaries"
+  },
+  {
+    "id": "squall",
+    "title": "Before the Sirens",
+    "water": false,
+    "series": "Weather"
+  },
+  {
+    "id": "switchback",
+    "title": "The Long Ascent",
+    "water": false,
+    "series": "Passages"
+  },
+  {
+    "id": "nightfall",
+    "title": "Ten Million Windows",
+    "water": false,
+    "series": "After Hours"
+  },
+  {
+    "id": "plume",
+    "title": "The Last Launch",
+    "water": false,
+    "series": "Departure"
+  },
+  {
+    "id": "karst",
+    "title": "Where the River Turns",
+    "water": true,
+    "series": "Passages"
+  },
+  {
+    "id": "granite",
+    "title": "The North Face",
+    "water": false,
+    "series": "Altitude"
+  },
+  {
+    "id": "orbit",
+    "title": "The Thin Blue Line",
+    "water": false,
+    "series": "Altitude"
+  },
+  {
+    "id": "rift",
+    "title": "A Vein of Fire",
+    "water": false,
+    "series": "Weather"
+  },
+  {
+    "id": "yard",
+    "title": "Night Shift",
+    "water": false,
+    "series": "After Hours"
+  },
+  {
+    "id": "delta",
+    "title": "The Copper Delta",
+    "water": false,
+    "series": "Departure"
+  },
+  {
+    "id": "crossing",
+    "title": "White Silence",
+    "water": false,
+    "series": "Passages"
+  }
+]
