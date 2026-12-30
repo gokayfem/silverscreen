@@ -52,3 +52,25 @@ The review script samples nine moments in each film and saves four-shot contact 
 ## Credits
 
 Rendering uses [Three.js](https://threejs.org/), ocean code from [AnyWater](https://github.com/apekshik/anywater) and [Ultra Water](https://github.com/Humpalumps/Ultra-Water), tree atlas work derived from [ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree), and Instrument Serif. See [third-party notices](licenses).
+
+## Citation
+
+If you use this repository in your work, please cite it using the BibTeX below or the [citation metadata](CITATION.cff). Please also cite any third-party work you use.
+
+Repository maintained by [Gökay Aydoğan](https://www.researchgate.net/profile/Goekay-Aydogan-2) at [fal.ai](https://fal.ai) ([ORCID](https://orcid.org/0000-0002-2343-9433) · [gokay@fal.ai](mailto:gokay@fal.ai)).
+
+<details>
+<summary>📚 <i>BibTeX</i></summary>
+
+```bibtex
+@misc{aydogan2026silverscreen,
+  author       = {Gökay Aydoğan},
+  title        = {{Silverscreen}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/gokayfem/silverscreen}},
+  note         = {GitHub repository, fal.ai},
+  url          = {https://github.com/gokayfem/silverscreen}
+}
+```
+
+</details>
