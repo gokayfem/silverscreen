@@ -53,6 +53,12 @@ The review script samples nine moments in each film and saves four-shot contact 
 
 Rendering uses [Three.js](https://threejs.org/), ocean code from [AnyWater](https://github.com/apekshik/anywater) and [Ultra Water](https://github.com/Humpalumps/Ultra-Water), tree atlas work derived from [ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree), and Instrument Serif. See [third-party notices](licenses).
 
+## License
+
+The original code and documentation are available under the [MIT License](LICENSE). You may use, modify and distribute them commercially. Include the copyright and permission notice in copies or substantial portions of the software.
+
+You can use the original shaders in paid apps. The [third-party components](#credits) retain their own licenses and notices, including [AnyWater](licenses/anywater.txt). The MIT grant covers the software and documentation. It does not grant separate rights to media assets.
+
 ## Citation
 
 If you use this repository in your work, please cite it using the BibTeX below or the [citation metadata](CITATION.cff). Please also cite any third-party work you use.
